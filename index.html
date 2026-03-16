@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tensors in Machine Learning — Interactive Study Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ══ PROGRESS BAR ══ -->
+<div class="progress-bar" id="progress"></div>
+
+<!-- ══ NAV ══ -->
+<nav id="navbar">
+  <div class="nav-logo">tensors.ml</div>
+  <button class="nav-toggle" id="navToggle" aria-label="menu">☰</button>
+  <div class="nav-links" id="navLinks">
+    <a href="#intro">Intro</a>
+    <a href="#dimensions">Dimensions</a>
+    <a href="#visuals">Visuals</a>
+    <a href="#ml-uses">ML Uses</a>
+    <a href="#operations">Operations</a>
+    <a href="#attention">Attention</a>
+    <a href="#advanced">Advanced</a>
+    <a href="#code">Full Code</a>
+    <a href="#quiz">Quiz</a>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<header class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="grid-lines"></div>
+  <span class="hero-eyebrow">Interactive Study Guide</span>
+  <h1><span class="grad-text">Tensors in<br>Machine Learning</span></h1>
+  <p class="hero-sub">From a single number to 5D brain scans — every concept explained visually with clickable examples, live code, and a quiz.</p>
+  <div class="hero-chips">
+    <a class="chip" href="#intro"><span class="chip-dot" style="background:var(--v0)"></span>What is a Tensor?</a>
+    <a class="chip" href="#dimensions"><span class="chip-dot" style="background:var(--v1)"></span>0D → 5D Explorer</a>
+    <a class="chip" href="#visuals"><span class="chip-dot" style="background:var(--v2)"></span>Visual Gallery</a>
+    <a class="chip" href="#ml-uses"><span class="chip-dot" style="background:var(--v3)"></span>ML Examples</a>
+    <a class="chip" href="#attention"><span class="chip-dot" style="background:var(--v4)"></span>Attention (QKV)</a>
+    <a class="chip" href="#quiz"><span class="chip-dot" style="background:var(--v5)"></span>Test Yourself</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num" style="color:var(--v5)">6</span><span class="stat-lbl">Dimensions</span></div>
+    <div class="stat"><span class="stat-num" style="color:var(--v1)">15+</span><span class="stat-lbl">ML Examples</span></div>
+    <div class="stat"><span class="stat-num" style="color:var(--v3)">10</span><span class="stat-lbl">Code Blocks</span></div>
+    <div class="stat"><span class="stat-num" style="color:var(--v2)">10</span><span class="stat-lbl">Quiz Questions</span></div>
+  </div>
+</header>
+
+<!-- ══ SECTION 01 — INTRO ══ -->
+<section class="section fade-in" id="intro">
+  <div class="sec-label">01 — Foundation</div>
+  <h2 class="sec-title">What is a Tensor?</h2>
+  <p class="sec-desc">A tensor is a container for numbers, organized by dimensions. Scalars, vectors, and matrices are all special cases. Click any card to expand.</p>
+  <div class="ml-grid" id="intro-cards"></div>
+</section>
+
+<hr class="div" />
+
+<!-- ══ SECTION 02 — DIMENSION LADDER VISUAL ══ -->
+<section class="section fade-in" id="dimensions">
+  <div class="sec-label">02 — The Ladder</div>
+  <h2 class="sec-title">Dimension Ladder</h2>
+  <p class="sec-desc">Every time you add a dimension, you go from a number → list → table → cube. Click each tab to explore the visual, shape, and real ML uses.</p>
+
+  <!-- THE FULL VISUAL FROM CONVERSATION (like image 1 shown) -->
+  <div class="vis-card fade-in">
+    <div class="vis-card-label">Full dimension map — click any box to explore</div>
+    <div class="dim-ladder-svg-wrap" id="dimLadderWrap">
+      <svg id="dimLadderSVG" width="100%" viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="#7070a0" stroke-width="1.5" stroke-linecap="round"/>
+          </marker>
+        </defs>
+        <!-- Scalar box -->
+        <g class="svg-node" data-dim="0" tabindex="0" role="button" aria-label="Scalar 0D tensor">
+          <rect x="20" y="30" width="120" height="70" rx="10" class="sv-rect"/>
+          <text x="80" y="58" text-anchor="middle" class="svg-title">Scalar</text>
+          <text x="80" y="76" text-anchor="middle" class="svg-sub">0D tensor</text>
+          <text x="80" y="92" text-anchor="middle" class="svg-hint">e.g. 42</text>
+        </g>
+        <line x1="140" y1="65" x2="168" y2="65" stroke="#7070a0" stroke-width="1.5" marker-end="url(#arr)"/>
+        <text x="154" y="55" text-anchor="middle" class="svg-op">+dim</text>
+
+        <!-- Vector box -->
+        <g class="svg-node" data-dim="1" tabindex="0" role="button" aria-label="Vector 1D tensor">
+          <rect x="170" y="30" width="130" height="70" rx="10" class="sv-rect" style="--nc:#3ecfb2;--ncs:rgba(62,207,178,0.3)"/>
+          <text x="235" y="58" text-anchor="middle" class="svg-title" style="fill:#3ecfb2">Vector</text>
+          <text x="235" y="76" text-anchor="middle" class="svg-sub">1D tensor</text>
+          <text x="235" y="92" text-anchor="middle" class="svg-hint">e.g. [1, 2, 3]</text>
+        </g>
+        <line x1="300" y1="65" x2="328" y2="65" stroke="#7070a0" stroke-width="1.5" marker-end="url(#arr)"/>
+        <text x="314" y="55" text-anchor="middle" class="svg-op">+dim</text>
+
+        <!-- Matrix box -->
+        <g class="svg-node" data-dim="2" tabindex="0" role="button" aria-label="Matrix 2D tensor">
+          <rect x="330" y="30" width="130" height="70" rx="10" class="sv-rect" style="--nc:#7c6af7;--ncs:rgba(124,106,247,0.3)"/>
+          <text x="395" y="58" text-anchor="middle" class="svg-title" style="fill:#7c6af7">Matrix</text>
+          <text x="395" y="76" text-anchor="middle" class="svg-sub">2D tensor</text>
+          <text x="395" y="92" text-anchor="middle" class="svg-hint">e.g. [[1,2],[3,4]]</text>
+        </g>
+        <line x1="460" y1="65" x2="488" y2="65" stroke="#7070a0" stroke-width="1.5" marker-end="url(#arr)"/>
+        <text x="474" y="55" text-anchor="middle" class="svg-op">+dim</text>
+
+        <!-- Tensor/ND box -->
+        <g class="svg-node" data-dim="3" tabindex="0" role="button" aria-label="N-D Tensor">
+          <rect x="490" y="30" width="170" height="70" rx="10" class="sv-rect" style="--nc:#f76c6c;--ncs:rgba(247,108,108,0.3)"/>
+          <text x="575" y="52" text-anchor="middle" class="svg-title" style="fill:#f76c6c">Tensor</text>
+          <text x="575" y="70" text-anchor="middle" class="svg-sub">N-D</text>
+          <text x="575" y="88" text-anchor="middle" class="svg-hint">3D, 4D, 5D…</text>
+        </g>
+
+        <!-- Bottom visuals row -->
+        <!-- Scalar dot -->
+        <circle cx="80" cy="195" r="18" fill="none" stroke="#7070a0" stroke-width="1.5"/>
+        <circle cx="80" cy="195" r="6" fill="#7070a0"/>
+        <text x="80" y="228" text-anchor="middle" class="svg-sub">single number</text>
+        <text x="80" y="244" text-anchor="middle" class="svg-hint">e.g. loss = 0.42</text>
+
+        <!-- Vector bars -->
+        <rect x="185" y="178" width="20" height="20" rx="3" fill="rgba(62,207,178,0.15)" stroke="rgba(62,207,178,0.5)" stroke-width="1"/>
+        <rect x="209" y="178" width="20" height="20" rx="3" fill="rgba(62,207,178,0.15)" stroke="rgba(62,207,178,0.5)" stroke-width="1"/>
+        <rect x="233" y="178" width="20" height="20" rx="3" fill="rgba(62,207,178,0.15)" stroke="rgba(62,207,178,0.5)" stroke-width="1"/>
+        <rect x="257" y="178" width="20" height="20" rx="3" fill="rgba(62,207,178,0.15)" stroke="rgba(62,207,178,0.5)" stroke-width="1"/>
+        <text x="225" y="218" text-anchor="middle" class="svg-sub">row of numbers</text>
+        <text x="225" y="234" text-anchor="middle" class="svg-hint">e.g. word embedding</text>
+        <text x="225" y="250" text-anchor="middle" class="svg-hint">shape: [4]</text>
+
+        <!-- Matrix grid -->
+        <rect x="340" y="174" width="22" height="22" rx="3" fill="rgba(124,106,247,0.15)" stroke="rgba(124,106,247,0.4)" stroke-width="1"/>
+        <rect x="366" y="174" width="22" height="22" rx="3" fill="rgba(124,106,247,0.15)" stroke="rgba(124,106,247,0.4)" stroke-width="1"/>
+        <rect x="392" y="174" width="22" height="22" rx="3" fill="rgba(124,106,247,0.15)" stroke="rgba(124,106,247,0.4)" stroke-width="1"/>
+        <rect x="340" y="200" width="22" height="22" rx="3" fill="rgba(124,106,247,0.15)" stroke="rgba(124,106,247,0.4)" stroke-width="1"/>
+        <rect x="366" y="200" width="22" height="22" rx="3" fill="rgba(124,106,247,0.15)" stroke="rgba(124,106,247,0.4)" stroke-width="1"/>
+        <rect x="392" y="200" width="22" height="22" rx="3" fill="rgba(124,106,247,0.15)" stroke="rgba(124,106,247,0.4)" stroke-width="1"/>
+        <rect x="340" y="226" width="22" height="22" rx="3" fill="rgba(124,106,247,0.15)" stroke="rgba(124,106,247,0.4)" stroke-width="1"/>
+        <rect x="366" y="226" width="22" height="22" rx="3" fill="rgba(124,106,247,0.15)" stroke="rgba(124,106,247,0.4)" stroke-width="1"/>
+        <rect x="392" y="226" width="22" height="22" rx="3" fill="rgba(124,106,247,0.15)" stroke="rgba(124,106,247,0.4)" stroke-width="1"/>
+        <text x="375" y="265" text-anchor="middle" class="svg-sub">rows × cols</text>
+        <text x="375" y="281" text-anchor="middle" class="svg-hint">shape: [3, 3]</text>
+
+        <!-- 3D stacked -->
+        <rect x="508" y="220" width="75" height="52" rx="5" fill="rgba(247,108,108,0.05)" stroke="rgba(247,108,108,0.25)" stroke-width="1"/>
+        <rect x="515" y="210" width="75" height="52" rx="5" fill="rgba(247,108,108,0.08)" stroke="rgba(247,108,108,0.35)" stroke-width="1"/>
+        <rect x="522" y="200" width="75" height="52" rx="5" fill="rgba(247,108,108,0.12)" stroke="rgba(247,108,108,0.55)" stroke-width="1"/>
+        <text x="560" y="281" text-anchor="middle" class="svg-sub">stacked matrices</text>
+      </svg>
+      <div class="dim-tooltip" id="dimTooltip"></div>
+    </div>
+  </div>
+
+  <!-- Interactive tab explorer -->
+  <div class="dim-explorer">
+    <div class="dim-tabs" id="dimTabs"></div>
+    <div class="dim-panels" id="dimPanels"></div>
+  </div>
+</section>
+
+<hr class="div" />
+
+<!-- ══ SECTION 03 — VISUAL GALLERY ══ -->
+<section class="section fade-in" id="visuals">
+  <div class="sec-label">03 — Visual Gallery</div>
+  <h2 class="sec-title">All Key Visuals</h2>
+  <p class="sec-desc">Every important diagram from our learning session — clickable, interactive, with explanations. Click any visual to expand its full explanation.</p>
+
+  <!-- VISUAL 1: Scalar in ML -->
+  <div class="vis-section" id="vis-scalar">
+    <h3 class="vis-heading">Scalar — the 0D tensor in ML</h3>
+    <div class="vis-two-col">
+      <div class="vis-card clickable-vis" data-key="scalar">
+        <div class="vis-card-label">Click to toggle explanation</div>
+        <svg width="100%" viewBox="0 0 680 240" xmlns="http://www.w3.org/2000/svg">
+          <defs><marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#7070a0" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+          <!-- Loss -->
+          <g class="svg-node-static">
+            <rect x="30" y="30" width="160" height="64" rx="8" fill="rgba(247,108,108,0.1)" stroke="rgba(247,108,108,0.4)" stroke-width="0.8"/>
+            <text x="110" y="52" text-anchor="middle" fill="#f76c6c" font-family="'Outfit',sans-serif" font-weight="600" font-size="14">Loss</text>
+            <text x="110" y="70" text-anchor="middle" fill="#a0a0c0" font-family="'JetBrains Mono',monospace" font-size="11">e.g. loss = 0.342</text>
+            <text x="110" y="86" text-anchor="middle" fill="#a0a0c0" font-family="'JetBrains Mono',monospace" font-size="11">shape: []</text>
+          </g>
+          <!-- Accuracy -->
+          <g class="svg-node-static">
+            <rect x="260" y="30" width="160" height="64" rx="8" fill="rgba(62,207,178,0.1)" stroke="rgba(62,207,178,0.4)" stroke-width="0.8"/>
+            <text x="340" y="52" text-anchor="middle" fill="#3ecfb2" font-family="'Outfit',sans-serif" font-weight="600" font-size="14">Accuracy</text>
+            <text x="340" y="70" text-anchor="middle" fill="#a0a0c0" font-family="'JetBrains Mono',monospace" font-size="11">e.g. acc = 0.94</text>
+            <text x="340" y="86" text-anchor="middle" fill="#a0a0c0" font-family="'JetBrains Mono',monospace" font-size="11">shape: []</text>
+          </g>
+          <!-- LR -->
+          <g class="svg-node-static">
+            <rect x="490" y="30" width="160" height="64" rx="8" fill="rgba(124,106,247,0.1)" stroke="rgba(124,106,247,0.4)" stroke-width="0.8"/>
+            <text x="570" y="52" text-anchor="middle" fill="#7c6af7" font-family="'Outfit',sans-serif" font-weight="600" font-size="14">Learning rate</text>
+            <text x="570" y="70" text-anchor="middle" fill="#a0a0c0" font-family="'JetBrains Mono',monospace" font-size="11">e.g. lr = 0.001</text>
+            <text x="570" y="86" text-anchor="middle" fill="#a0a0c0" font-family="'JetBrains Mono',monospace" font-size="11">shape: []</text>
+          </g>
+          <!-- Arrow down -->
+          <line x1="340" y1="94" x2="340" y2="118" stroke="#7070a0" stroke-width="1.5" marker-end="url(#a1)"/>
+          <!-- Why scalar -->
+          <rect x="130" y="122" width="420" height="48" rx="8" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)" stroke-width="0.8"/>
+          <text x="340" y="143" text-anchor="middle" fill="#e4e4f0" font-family="'Outfit',sans-serif" font-weight="600" font-size="13">Why scalar for loss?</text>
+          <text x="340" y="161" text-anchor="middle" fill="#7070a0" font-family="'Outfit',sans-serif" font-size="11">Backprop needs one number to compute gradients from</text>
+          <!-- Arrow -->
+          <line x1="340" y1="170" x2="340" y2="190" stroke="#7070a0" stroke-width="1.5" marker-end="url(#a1)"/>
+          <!-- loss.backward -->
+          <rect x="130" y="192" width="420" height="40" rx="8" fill="rgba(247,108,108,0.12)" stroke="rgba(247,108,108,0.3)" stroke-width="0.8"/>
+          <text x="340" y="208" text-anchor="middle" fill="#f76c6c" font-family="'JetBrains Mono',monospace" font-weight="600" font-size="13">loss.backward()</text>
+          <text x="340" y="224" text-anchor="middle" fill="#a0a0c0" font-family="'Outfit',sans-serif" font-size="11">scalar flows back through the whole network → weights update</text>
+        </svg>
+      </div>
+      <div class="vis-explain" id="exp-scalar">
+        <h4>The Scalar — Most Important 0D Tensor</h4>
+        <p>A scalar has <strong>no dimensions</strong> — shape <code>[]</code>. Just one single number.</p>
+        <p>In ML the most critical scalar is the <strong>loss</strong>. After your model makes predictions, the loss function collapses everything into ONE number measuring how wrong the model was.</p>
+        <p>Only a scalar can be passed to <code>loss.backward()</code> — PyTorch needs a single value to differentiate and flow gradients backward through every layer.</p>
+        <div class="code-snip"><code><span class="k">loss</span> = mse_loss(pred, target)  <span class="c"># shape []</span><br><span class="k">loss</span>.backward()  <span class="c"># flows back!</span></code></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VISUAL 2: Word Embeddings -->
+  <div class="vis-section" id="vis-embed">
+    <h3 class="vis-heading">Word Embeddings — 1D Vector Magic</h3>
+    <div class="vis-two-col">
+      <div class="vis-card clickable-vis" data-key="embed">
+        <div class="vis-card-label">Click to toggle explanation</div>
+        <svg width="100%" viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg">
+          <defs><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#7070a0" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+          <!-- king row -->
+          <text x="50" y="56" fill="#7c6af7" font-family="'Outfit',sans-serif" font-weight="600" font-size="14">king</text>
+          <text x="105" y="56" fill="#7070a0" font-size="13" font-family="'Outfit',sans-serif">→</text>
+          <rect x="120" y="38" width="44" height="30" rx="5" fill="rgba(124,106,247,0.12)" stroke="rgba(124,106,247,0.35)" stroke-width="0.8"/>
+          <text x="142" y="58" text-anchor="middle" fill="#7c6af7" font-family="'JetBrains Mono',monospace" font-size="11">0.9</text>
+          <rect x="168" y="38" width="44" height="30" rx="5" fill="rgba(124,106,247,0.12)" stroke="rgba(124,106,247,0.35)" stroke-width="0.8"/>
+          <text x="190" y="58" text-anchor="middle" fill="#7c6af7" font-family="'JetBrains Mono',monospace" font-size="11">0.1</text>
+          <rect x="216" y="38" width="44" height="30" rx="5" fill="rgba(124,106,247,0.12)" stroke="rgba(124,106,247,0.35)" stroke-width="0.8"/>
+          <text x="238" y="58" text-anchor="middle" fill="#7c6af7" font-family="'JetBrains Mono',monospace" font-size="11">0.8</text>
+          <rect x="264" y="38" width="44" height="30" rx="5" fill="rgba(124,106,247,0.12)" stroke="rgba(124,106,247,0.35)" stroke-width="0.8"/>
+          <text x="286" y="58" text-anchor="middle" fill="#7c6af7" font-family="'JetBrains Mono',monospace" font-size="11">0.2</text>
+          <text x="320" y="56" fill="#7070a0" font-family="'JetBrains Mono',monospace" font-size="11">shape [4]</text>
+          <!-- queen row -->
+          <text x="50" y="106" fill="#f76c6c" font-family="'Outfit',sans-serif" font-weight="600" font-size="14">queen</text>
+          <text x="105" y="106" fill="#7070a0" font-size="13" font-family="'Outfit',sans-serif">→</text>
+          <rect x="120" y="88" width="44" height="30" rx="5" fill="rgba(247,108,108,0.12)" stroke="rgba(247,108,108,0.35)" stroke-width="0.8"/>
+          <text x="142" y="108" text-anchor="middle" fill="#f76c6c" font-family="'JetBrains Mono',monospace" font-size="11">0.8</text>
+          <rect x="168" y="88" width="44" height="30" rx="5" fill="rgba(247,108,108,0.12)" stroke="rgba(247,108,108,0.35)" stroke-width="0.8"/>
+          <text x="190" y="108" text-anchor="middle" fill="#f76c6c" font-family="'JetBrains Mono',monospace" font-size="11">0.9</text>
+          <rect x="216" y="88" width="44" height="30" rx="5" fill="rgba(247,108,108,0.12)" stroke="rgba(247,108,108,0.35)" stroke-width="0.8"/>
+          <text x="238" y="108" text-anchor="middle" fill="#f76c6c" font-family="'JetBrains Mono',monospace" font-size="11">0.7</text>
+          <rect x="264" y="88" width="44" height="30" rx="5" fill="rgba(247,108,108,0.12)" stroke="rgba(247,108,108,0.35)" stroke-width="0.8"/>
+          <text x="286" y="108" text-anchor="middle" fill="#f76c6c" font-family="'JetBrains Mono',monospace" font-size="11">0.3</text>
+          <text x="320" y="106" fill="#7070a0" font-family="'JetBrains Mono',monospace" font-size="11">shape [4]</text>
+          <!-- apple row -->
+          <text x="50" y="156" fill="#a0a0c0" font-family="'Outfit',sans-serif" font-weight="600" font-size="14">apple</text>
+          <text x="105" y="156" fill="#7070a0" font-size="13" font-family="'Outfit',sans-serif">→</text>
+          <rect x="120" y="138" width="44" height="30" rx="5" fill="rgba(160,160,192,0.07)" stroke="rgba(160,160,192,0.2)" stroke-width="0.8"/>
+          <text x="142" y="158" text-anchor="middle" fill="#7070a0" font-family="'JetBrains Mono',monospace" font-size="11">0.1</text>
+          <rect x="168" y="138" width="44" height="30" rx="5" fill="rgba(160,160,192,0.07)" stroke="rgba(160,160,192,0.2)" stroke-width="0.8"/>
+          <text x="190" y="158" text-anchor="middle" fill="#7070a0" font-family="'JetBrains Mono',monospace" font-size="11">0.0</text>
+          <rect x="216" y="138" width="44" height="30" rx="5" fill="rgba(160,160,192,0.07)" stroke="rgba(160,160,192,0.2)" stroke-width="0.8"/>
+          <text x="238" y="158" text-anchor="middle" fill="#7070a0" font-family="'JetBrains Mono',monospace" font-size="11">0.2</text>
+          <rect x="264" y="138" width="44" height="30" rx="5" fill="rgba(160,160,192,0.07)" stroke="rgba(160,160,192,0.2)" stroke-width="0.8"/>
+          <text x="286" y="158" text-anchor="middle" fill="#7070a0" font-family="'JetBrains Mono',monospace" font-size="11">0.9</text>
+          <text x="320" y="156" fill="#7070a0" font-family="'JetBrains Mono',monospace" font-size="11">shape [4]</text>
+          <!-- divider -->
+          <line x1="40" y1="180" x2="640" y2="180" stroke="rgba(255,255,255,0.06)" stroke-width="0.8"/>
+          <!-- Vector arithmetic -->
+          <text x="340" y="208" text-anchor="middle" fill="#e4e4f0" font-family="'Outfit',sans-serif" font-weight="600" font-size="13">The famous vector arithmetic</text>
+          <rect x="40" y="218" width="600" height="40" rx="8" fill="rgba(124,106,247,0.1)" stroke="rgba(124,106,247,0.3)" stroke-width="0.8"/>
+          <text x="340" y="236" text-anchor="middle" fill="#7c6af7" font-family="'JetBrains Mono',monospace" font-weight="600" font-size="12">vec(king) − vec(man) + vec(woman)  ≈  vec(queen)</text>
+          <text x="340" y="252" text-anchor="middle" fill="#7070a0" font-family="'Outfit',sans-serif" font-size="11">you can do math on meaning using vectors</text>
+          <text x="340" y="280" text-anchor="middle" fill="#7070a0" font-family="'Outfit',sans-serif" font-size="10">king ≈ queen (close vectors)   |   apple is far away (very different meaning)</text>
+        </svg>
+      </div>
+      <div class="vis-explain" id="exp-embed">
+        <h4>Word Embeddings — Meaning as Numbers</h4>
+        <p>When a model reads "king" it doesn't see letters — it converts the word to a <strong>vector of 300 numbers</strong> where each number captures some aspect of meaning.</p>
+        <p>Similar words end up with <strong>similar vectors</strong>. That's why king and queen are close, but apple is far away in vector space.</p>
+        <p>The most famous result in ML: <code>king − man + woman ≈ queen</code>. Direction in vector space encodes relationships between concepts.</p>
+        <div class="code-snip"><code><span class="k">emb</span> = nn.Embedding(<span class="n">10000</span>, <span class="n">300</span>)<br><span class="k">king_vec</span> = emb(torch.tensor(<span class="n">42</span>))<br><span class="c"># shape [300]</span></code></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VISUAL 3: Matrix multiply / Neural layer -->
+  <div class="vis-section" id="vis-matmul">
+    <h3 class="vis-heading">Matrix Multiply — the Core of Every Neural Layer</h3>
+    <div class="vis-two-col">
+      <div class="vis-card clickable-vis" data-key="matmul">
+        <div class="vis-card-label">Click to toggle explanation</div>
+        <svg width="100%" viewBox="0 0 680 280" xmlns="http://www.w3.org/2000/svg">
+          <defs><marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#7070a0" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+          <!-- input vector label -->
+          <text x="75" y="28" text-anchor="middle" fill="#7070a0" font-family="'Outfit',sans-serif" font-size="12">input x</text>
+          <text x="75" y="44" text-anchor="middle" fill="#555580" font-family="'JetBrains Mono',monospace" font-size="10">shape [3]</text>
+          <!-- input vector cells -->
+          <rect x="40" y="52" width="70" height="32" rx="6" fill="rgba(62,207,178,0.1)" stroke="rgba(62,207,178,0.4)" stroke-width="0.8"/>
+          <text x="75" y="73" text-anchor="middle" fill="#3ecfb2" font-family="'JetBrains Mono',monospace" font-size="12">0.5</text>
+          <rect x="40" y="90" width="70" height="32" rx="6" fill="rgba(62,207,178,0.1)" stroke="rgba(62,207,178,0.4)" stroke-width="0.8"/>
+          <text x="75" y="111" text-anchor="middle" fill="#3ecfb2" font-family="'JetBrains Mono',monospace" font-size="12">1.2</text>
+          <rect x="40" y="128" width="70" height="32" rx="6" fill="rgba(62,207,178,0.1)" stroke="rgba(62,207,178,0.4)" stroke-width="0.8"/>
+          <text x="75" y="149" text-anchor="middle" fill="#3ecfb2" font-family="'JetBrains Mono',monospace" font-size="12">−0.3</text>
+          <!-- × -->
+          <text x="130" y="112" text-anchor="middle" fill="#e4e4f0" font-family="'Outfit',sans-serif" font-size="20" font-weight="600">×</text>
+          <!-- weight matrix label -->
+          <text x="250" y="28" text-anchor="middle" fill="#7070a0" font-family="'Outfit',sans-serif" font-size="12">weight matrix W</text>
+          <text x="250" y="44" text-anchor="middle" fill="#555580" font-family="'JetBrains Mono',monospace" font-size="10">shape [4, 3]  — learned by training</text>
+          <!-- 4x3 grid of weight cells -->
+          <rect x="150" y="52" width="44" height="28" rx="4" fill="rgba(124,106,247,0.1)" stroke="rgba(124,106,247,0.3)" stroke-width="0.8"/><text x="172" y="71" text-anchor="middle" fill="#7c6af7" font-family="'JetBrains Mono',monospace" font-size="10">0.2</text>
+          <rect x="198" y="52" width="44" height="28" rx="4" fill="rgba(124,106,247,0.1)" stroke="rgba(124,106,247,0.3)" stroke-width="0.8"/><text x="220" y="71" text-anchor="middle" fill="#7c6af7" font-family="'JetBrains Mono',monospace" font-size="10">0.8</text>
+          <rect x="246" y="52" width="44" height="28" rx="4" fill="rgba(124,106,247,0.1)" stroke="rgba(124,106,247,0.3)" stroke-width="0.8"/><text x="268" y="71" text-anchor="middle" fill="#7c6af7" font-family="'JetBrains Mono',monospace" font-size="10">−0.5</text>
+          <rect x="150" y="86" width="44" height="28" rx="4" fill="rgba(124,106,247,0.1)" stroke="rgba(124,106,247,0.3)" stroke-width="0.8"/><text x="172" y="105" text-anchor="middle" fill="#7c6af7" font-family="'JetBrains Mono',monospace" font-size="10">0.6</text>
+          <rect x="198" y="86" width="44" height="28" rx="4" fill="rgba(124,106,247,0.1)" stroke="rgba(124,106,247,0.3)" stroke-width="0.8"/><text x="220" y="105" text-anchor="middle" fill="#7c6af7" font-family="'JetBrains Mono',monospace" font-size="10">−0.3</text>
+          <rect x="246" y="86" width="44" height="28" rx="4" fill="rgba(124,106,247,0.1)" stroke="rgba(124,106,247,0.3)" stroke-width="0.8"/><text x="268" y="105" text-anchor="middle" fill="#7c6af7" font-family="'JetBrains Mono',monospace" font-size="10">0.1</text>
+          <rect x="150" y="120" width="44" height="28" rx="4" fill="rgba(124,106,247,0.1)" stroke="rgba(124,106,247,0.3)" stroke-width="0.8"/><text x="172" y="139" text-anchor="middle" fill="#7c6af7" font-family="'JetBrains Mono',monospace" font-size="10">−0.1</text>
+          <rect x="198" y="120" width="44" height="28" rx="4" fill="rgba(124,106,247,0.1)" stroke="rgba(124,106,247,0.3)" stroke-width="0.8"/><text x="220" y="139" text-anchor="middle" fill="#7c6af7" font-family="'JetBrains Mono',monospace" font-size="10">0.5</text>
+          <rect x="246" y="120" width="44" height="28" rx="4" fill="rgba(124,106,247,0.1)" stroke="rgba(124,106,247,0.3)" stroke-width="0.8"/><text x="268" y="139" text-anchor="middle" fill="#7c6af7" font-family="'JetBrains Mono',monospace" font-size="10">0.9</text>
+          <rect x="150" y="154" width="44" height="28" rx="4" fill="rgba(124,106,247,0.1)" stroke="rgba(124,106,247,0.3)" stroke-width="0.8"/><text x="172" y="173" text-anchor="middle" fill="#7c6af7" font-family="'JetBrains Mono',monospace" font-size="10">0.7</text>
+          <rect x="198" y="154" width="44" height="28" rx="4" fill="rgba(124,106,247,0.1)" stroke="rgba(124,106,247,0.3)" stroke-width="0.8"/><text x="220" y="173" text-anchor="middle" fill="#7c6af7" font-family="'JetBrains Mono',monospace" font-size="10">0.2</text>
+          <rect x="246" y="154" width="44" height="28" rx="4" fill="rgba(124,106,247,0.1)" stroke="rgba(124,106,247,0.3)" stroke-width="0.8"/><text x="268" y="173" text-anchor="middle" fill="#7c6af7" font-family="'JetBrains Mono',monospace" font-size="10">−0.4</text>
+          <!-- = -->
+          <text x="320" y="120" text-anchor="middle" fill="#e4e4f0" font-family="'Outfit',sans-serif" font-size="20" font-weight="600">=</text>
+          <!-- output vector -->
+          <text x="390" y="28" text-anchor="middle" fill="#7070a0" font-family="'Outfit',sans-serif" font-size="12">output y</text>
+          <text x="390" y="44" text-anchor="middle" fill="#555580" font-family="'JetBrains Mono',monospace" font-size="10">shape [4]</text>
+          <rect x="355" y="52" width="70" height="32" rx="6" fill="rgba(247,108,108,0.1)" stroke="rgba(247,108,108,0.4)" stroke-width="0.8"/>
+          <text x="390" y="73" text-anchor="middle" fill="#f76c6c" font-family="'JetBrains Mono',monospace" font-size="12">1.21</text>
+          <rect x="355" y="90" width="70" height="32" rx="6" fill="rgba(247,108,108,0.1)" stroke="rgba(247,108,108,0.4)" stroke-width="0.8"/>
+          <text x="390" y="111" text-anchor="middle" fill="#f76c6c" font-family="'JetBrains Mono',monospace" font-size="12">−0.27</text>
+          <rect x="355" y="128" width="70" height="32" rx="6" fill="rgba(247,108,108,0.1)" stroke="rgba(247,108,108,0.4)" stroke-width="0.8"/>
+          <text x="390" y="149" text-anchor="middle" fill="#f76c6c" font-family="'JetBrains Mono',monospace" font-size="12">1.21</text>
+          <rect x="355" y="166" width="70" height="32" rx="6" fill="rgba(247,108,108,0.1)" stroke="rgba(247,108,108,0.4)" stroke-width="0.8"/>
+          <text x="390" y="187" text-anchor="middle" fill="#f76c6c" font-family="'JetBrains Mono',monospace" font-size="12">−0.09</text>
+          <!-- shape rule box -->
+          <rect x="460" y="80" width="200" height="56" rx="8" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.1)" stroke-width="0.8"/>
+          <text x="560" y="104" text-anchor="middle" fill="#3ecfb2" font-family="'JetBrains Mono',monospace" font-weight="700" font-size="13">W @ x</text>
+          <text x="560" y="122" text-anchor="middle" fill="#7070a0" font-family="'JetBrains Mono',monospace" font-size="11">[4,3] @ [3] = [4]</text>
+          <!-- shape rule -->
+          <rect x="40" y="220" width="600" height="36" rx="8" fill="rgba(62,207,178,0.06)" stroke="rgba(62,207,178,0.2)" stroke-width="0.8"/>
+          <text x="340" y="234" text-anchor="middle" fill="#3ecfb2" font-family="'JetBrains Mono',monospace" font-weight="600" font-size="12">Shape rule: [m, k] @ [k, n] = [m, n]   — inner dims match and disappear</text>
+          <text x="340" y="250" text-anchor="middle" fill="#7070a0" font-family="'Outfit',sans-serif" font-size="11">This is every single neural network layer. Multiply input by weights → get output.</text>
+        </svg>
+      </div>
+      <div class="vis-explain" id="exp-matmul">
+        <h4>Matrix Multiply — The Core Operation</h4>
+        <p>When data passes through one layer of a neural network, <strong>one matrix multiplication</strong> happens. That's the core of deep learning.</p>
+        <p>Shape rule: <code>[m,k] @ [k,n] = [m,n]</code> — the inner dimensions must match, and they disappear.</p>
+        <p>So <code>[4,3] @ [3] = [4]</code> — a layer taking 3 inputs and producing 4 outputs has weight matrix <code>W.shape = [4,3]</code>.</p>
+        <p>Each row of W = one neuron's weights. W changes every training step. <strong>This is what "learning" means.</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- VISUAL 4: RGB Image / 3D tensor -->
+  <div class="vis-section" id="vis-image">
+    <h3 class="vis-heading">RGB Image — the 3D Tensor</h3>
+    <div class="vis-two-col">
+      <div class="vis-card clickable-vis" data-key="image">
+        <div class="vis-card-label">Click to toggle explanation</div>
+        <svg width="100%" viewBox="0 0 680 260" xmlns="http://www.w3.org/2000/svg">
+          <!-- R channel -->
+          <text x="110" y="28" text-anchor="middle" fill="#7070a0" font-family="'Outfit',sans-serif" font-size="12">R channel</text>
+          <rect x="40" y="38" width="140" height="120" rx="6" fill="rgba(247,108,108,0.12)" stroke="rgba(247,108,108,0.4)" stroke-width="1"/>
+          <text x="110" y="104" text-anchor="middle" fill="#f76c6c" font-family="'Outfit',sans-serif" font-weight="600" font-size="18">R</text>
+          <text x="110" y="126" text-anchor="middle" fill="#a0a0c0" font-family="'JetBrains Mono',monospace" font-size="11">red pixels</text>
+          <text x="110" y="176" text-anchor="middle" fill="#7070a0" font-family="'JetBrains Mono',monospace" font-size="10">shape [H, W]</text>
+          <!-- G channel -->
+          <text x="310" y="28" text-anchor="middle" fill="#7070a0" font-family="'Outfit',sans-serif" font-size="12">G channel</text>
+          <rect x="240" y="38" width="140" height="120" rx="6" fill="rgba(62,207,178,0.12)" stroke="rgba(62,207,178,0.4)" stroke-width="1"/>
+          <text x="310" y="104" text-anchor="middle" fill="#3ecfb2" font-family="'Outfit',sans-serif" font-weight="600" font-size="18">G</text>
+          <text x="310" y="126" text-anchor="middle" fill="#a0a0c0" font-family="'JetBrains Mono',monospace" font-size="11">green pixels</text>
+          <text x="310" y="176" text-anchor="middle" fill="#7070a0" font-family="'JetBrains Mono',monospace" font-size="10">shape [H, W]</text>
+          <!-- B channel -->
+          <text x="510" y="28" text-anchor="middle" fill="#7070a0" font-family="'Outfit',sans-serif" font-size="12">B channel</text>
+          <rect x="440" y="38" width="140" height="120" rx="6" fill="rgba(108,180,247,0.12)" stroke="rgba(108,180,247,0.4)" stroke-width="1"/>
+          <text x="510" y="104" text-anchor="middle" fill="#6cb4f7" font-family="'Outfit',sans-serif" font-weight="600" font-size="18">B</text>
+          <text x="510" y="126" text-anchor="middle" fill="#a0a0c0" font-family="'JetBrains Mono',monospace" font-size="11">blue pixels</text>
+          <text x="510" y="176" text-anchor="middle" fill="#7070a0" font-family="'JetBrains Mono',monospace" font-size="10">shape [H, W]</text>
+          <!-- labels -->
+          <text x="340" y="210" text-anchor="middle" fill="#e4e4f0" font-family="'Outfit',sans-serif" font-weight="600" font-size="13">3 separate grids of pixel values, stacked = full colour image</text>
+          <rect x="140" y="222" width="400" height="30" rx="6" fill="rgba(247,185,108,0.08)" stroke="rgba(247,185,108,0.25)" stroke-width="0.8"/>
+          <text x="340" y="241" text-anchor="middle" fill="#f7b96c" font-family="'JetBrains Mono',monospace" font-weight="600" font-size="12">shape: [3, H, W]  — e.g. [3, 64, 64] for a 64×64 image</text>
+        </svg>
+      </div>
+      <div class="vis-explain" id="exp-image">
+        <h4>RGB Image as a 3D Tensor</h4>
+        <p>A color image isn't one grid — it's <strong>three grids</strong> (R, G, B), each holding brightness of that color at every pixel.</p>
+        <p>Stack them and you get a 3D tensor: <code>[3, H, W]</code> — channels × height × width.</p>
+        <p>Note: PyTorch uses <code>[C, H, W]</code> but many other libraries use <code>[H, W, C]</code>. Always check!</p>
+        <div class="code-snip"><code><span class="k">img</span> = torch.zeros(<span class="n">3</span>, <span class="n">64</span>, <span class="n">64</span>)<br><span class="k">img</span>[<span class="n">0</span>]        <span class="c"># red channel [64,64]</span><br><span class="k">img</span>[<span class="n">0</span>,<span class="n">32</span>,<span class="n">32</span>]  <span class="c"># one pixel → scalar</span></code></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VISUAL 5: Batch 4D tensor -->
+  <div class="vis-section" id="vis-batch">
+    <h3 class="vis-heading">Batch of Images — the 4D Tensor</h3>
+    <div class="vis-two-col">
+      <div class="vis-card clickable-vis" data-key="batch">
+        <div class="vis-card-label">Click to toggle explanation</div>
+        <svg width="100%" viewBox="0 0 680 200" xmlns="http://www.w3.org/2000/svg">
+          <!-- stacked image blocks -->
+          <rect x="60" y="90" width="130" height="80" rx="6" fill="rgba(108,180,247,0.05)" stroke="rgba(108,180,247,0.2)" stroke-width="1"/>
+          <rect x="66" y="78" width="130" height="80" rx="6" fill="rgba(108,180,247,0.07)" stroke="rgba(108,180,247,0.25)" stroke-width="1"/>
+          <rect x="72" y="66" width="130" height="80" rx="6" fill="rgba(108,180,247,0.10)" stroke="rgba(108,180,247,0.35)" stroke-width="1"/>
+          <rect x="78" y="54" width="130" height="80" rx="6" fill="rgba(108,180,247,0.14)" stroke="rgba(108,180,247,0.5)" stroke-width="1"/>
+          <text x="143" y="98" text-anchor="middle" fill="#6cb4f7" font-family="'Outfit',sans-serif" font-weight="600" font-size="14">4D tensor</text>
+          <text x="143" y="116" text-anchor="middle" fill="#a0a0c0" font-family="'JetBrains Mono',monospace" font-size="11">batch of images</text>
+          <!-- dim labels -->
+          <rect x="260" y="40" width="130" height="50" rx="7" fill="rgba(247,185,108,0.1)" stroke="rgba(247,185,108,0.3)" stroke-width="0.8"/>
+          <text x="325" y="62" text-anchor="middle" fill="#f7b96c" font-family="'Outfit',sans-serif" font-weight="600" font-size="13">32</text>
+          <text x="325" y="80" text-anchor="middle" fill="#a0a0c0" font-family="'JetBrains Mono',monospace" font-size="10">batch size</text>
+          <rect x="400" y="40" width="80" height="50" rx="7" fill="rgba(247,108,108,0.1)" stroke="rgba(247,108,108,0.3)" stroke-width="0.8"/>
+          <text x="440" y="62" text-anchor="middle" fill="#f76c6c" font-family="'Outfit',sans-serif" font-weight="600" font-size="13">3</text>
+          <text x="440" y="80" text-anchor="middle" fill="#a0a0c0" font-family="'JetBrains Mono',monospace" font-size="10">RGB</text>
+          <rect x="490" y="40" width="80" height="50" rx="7" fill="rgba(62,207,178,0.1)" stroke="rgba(62,207,178,0.3)" stroke-width="0.8"/>
+          <text x="530" y="62" text-anchor="middle" fill="#3ecfb2" font-family="'Outfit',sans-serif" font-weight="600" font-size="13">64</text>
+          <text x="530" y="80" text-anchor="middle" fill="#a0a0c0" font-family="'JetBrains Mono',monospace" font-size="10">height</text>
+          <rect x="580" y="40" width="80" height="50" rx="7" fill="rgba(62,207,178,0.1)" stroke="rgba(62,207,178,0.3)" stroke-width="0.8"/>
+          <text x="620" y="62" text-anchor="middle" fill="#3ecfb2" font-family="'Outfit',sans-serif" font-weight="600" font-size="13">64</text>
+          <text x="620" y="80" text-anchor="middle" fill="#a0a0c0" font-family="'JetBrains Mono',monospace" font-size="10">width</text>
+          <!-- shape label -->
+          <rect x="240" y="110" width="400" height="36" rx="7" fill="rgba(108,180,247,0.08)" stroke="rgba(108,180,247,0.25)" stroke-width="0.8"/>
+          <text x="440" y="130" text-anchor="middle" fill="#6cb4f7" font-family="'JetBrains Mono',monospace" font-weight="700" font-size="13">shape [32, 3, 64, 64]</text>
+          <text x="440" y="148" text-anchor="middle" fill="#7070a0" font-family="'Outfit',sans-serif" font-size="11">B × C × H × W — the standard training tensor</text>
+          <!-- rule box -->
+          <rect x="240" y="162" width="400" height="28" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)" stroke-width="0.8"/>
+          <text x="440" y="180" text-anchor="middle" fill="#7070a0" font-family="'Outfit',sans-serif" font-size="11">Rule: sample shape [C,H,W] → add batch at front → [B,C,H,W]</text>
+        </svg>
+      </div>
+      <div class="vis-explain" id="exp-batch">
+        <h4>Batching — Why the 4th Dimension Exists</h4>
+        <p>You never train on one image at a time — you process <strong>32 simultaneously</strong> for GPU efficiency. That adds one more dimension at the front.</p>
+        <p>The universal batching rule: whatever shape one sample has, add <code>[B]</code> at position 0.</p>
+        <p>Indexing peels one layer off every time:</p>
+        <div class="code-snip"><code><span class="k">batch</span>[<span class="n">0</span>]          <span class="c"># → [3,64,64]</span><br><span class="k">batch</span>[<span class="n">0</span>,<span class="n">0</span>]       <span class="c"># → [64,64] red</span><br><span class="k">batch</span>[<span class="n">0</span>,<span class="n">0</span>,<span class="n">0</span>,<span class="n">0</span>]  <span class="c"># → [] scalar!</span></code></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VISUAL 6: Attention QKV shape flow -->
+  <div class="vis-section" id="vis-attn">
+    <h3 class="vis-heading">Transformer Attention — Q, K, V Shape Flow</h3>
+    <div class="vis-two-col">
+      <div class="vis-card clickable-vis" data-key="attn">
+        <div class="vis-card-label">Click to toggle explanation</div>
+        <svg width="100%" viewBox="0 0 680 340" xmlns="http://www.w3.org/2000/svg">
+          <defs><marker id="a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#7070a0" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+          <!-- input -->
+          <rect x="40" y="20" width="600" height="40" rx="7" fill="rgba(62,207,178,0.1)" stroke="rgba(62,207,178,0.3)" stroke-width="0.8"/>
+          <text x="220" y="38" text-anchor="middle" fill="#3ecfb2" font-family="'Outfit',sans-serif" font-weight="600" font-size="13">input X</text>
+          <text x="220" y="52" text-anchor="middle" fill="#7070a0" font-family="'JetBrains Mono',monospace" font-size="10">shape [32, 10, 512]</text>
+          <text x="530" y="45" text-anchor="middle" fill="#555580" font-family="'Outfit',sans-serif" font-size="11">batch=32, seq=10 words, d_model=512</text>
+          <!-- arrows down -->
+          <line x1="180" y1="60" x2="140" y2="90" stroke="#7070a0" stroke-width="1.2" marker-end="url(#a4)"/>
+          <line x1="340" y1="60" x2="340" y2="90" stroke="#7070a0" stroke-width="1.2" marker-end="url(#a4)"/>
+          <line x1="500" y1="60" x2="540" y2="90" stroke="#7070a0" stroke-width="1.2" marker-end="url(#a4)"/>
+          <text x="140" y="80" text-anchor="middle" fill="#555580" font-family="'Outfit',sans-serif" font-size="10">× W_Q</text>
+          <text x="340" y="80" text-anchor="middle" fill="#555580" font-family="'Outfit',sans-serif" font-size="10">× W_K</text>
+          <text x="540" y="80" text-anchor="middle" fill="#555580" font-family="'Outfit',sans-serif" font-size="10">× W_V</text>
+          <!-- Q box -->
+          <rect x="40" y="94" width="190" height="48" rx="7" fill="rgba(124,106,247,0.1)" stroke="rgba(124,106,247,0.35)" stroke-width="0.8"/>
+          <text x="135" y="116" text-anchor="middle" fill="#7c6af7" font-family="'Outfit',sans-serif" font-weight="600" font-size="13">Q — Query</text>
+          <text x="135" y="134" text-anchor="middle" fill="#7070a0" font-family="'JetBrains Mono',monospace" font-size="10">[32, 8, 10, 64]</text>
+          <!-- K box -->
+          <rect x="245" y="94" width="190" height="48" rx="7" fill="rgba(247,108,108,0.1)" stroke="rgba(247,108,108,0.35)" stroke-width="0.8"/>
+          <text x="340" y="116" text-anchor="middle" fill="#f76c6c" font-family="'Outfit',sans-serif" font-weight="600" font-size="13">K — Key</text>
+          <text x="340" y="134" text-anchor="middle" fill="#7070a0" font-family="'JetBrains Mono',monospace" font-size="10">[32, 8, 10, 64]</text>
+          <!-- V box -->
+          <rect x="450" y="94" width="190" height="48" rx="7" fill="rgba(247,185,108,0.1)" stroke="rgba(247,185,108,0.35)" stroke-width="0.8"/>
+          <text x="545" y="116" text-anchor="middle" fill="#f7b96c" font-family="'Outfit',sans-serif" font-weight="600" font-size="13">V — Value</text>
+          <text x="545" y="134" text-anchor="middle" fill="#7070a0" font-family="'JetBrains Mono',monospace" font-size="10">[32, 8, 10, 64]</text>
+          <!-- arrows to score -->
+          <line x1="340" y1="142" x2="340" y2="168" stroke="#7070a0" stroke-width="1.2" marker-end="url(#a4)"/>
+          <text x="420" y="160" fill="#555580" font-family="'Outfit',sans-serif" font-size="10">Q @ Kᵀ / √dim</text>
+          <!-- attention scores box -->
+          <rect x="140" y="172" width="400" height="44" rx="7" fill="rgba(247,185,108,0.08)" stroke="rgba(247,185,108,0.3)" stroke-width="0.8"/>
+          <text x="340" y="191" text-anchor="middle" fill="#f7b96c" font-family="'Outfit',sans-serif" font-weight="600" font-size="13">attention scores</text>
+          <text x="340" y="207" text-anchor="middle" fill="#7070a0" font-family="'JetBrains Mono',monospace" font-size="10">shape [32, 8, 10, 10] — each word scores every other word</text>
+          <line x1="340" y1="216" x2="340" y2="240" stroke="#7070a0" stroke-width="1.2" marker-end="url(#a4)"/>
+          <text x="420" y="233" fill="#555580" font-family="'Outfit',sans-serif" font-size="10">softmax</text>
+          <!-- output -->
+          <rect x="140" y="244" width="400" height="44" rx="7" fill="rgba(62,207,178,0.08)" stroke="rgba(62,207,178,0.3)" stroke-width="0.8"/>
+          <text x="340" y="263" text-anchor="middle" fill="#3ecfb2" font-family="'Outfit',sans-serif" font-weight="600" font-size="13">output → weights @ V</text>
+          <text x="340" y="280" text-anchor="middle" fill="#7070a0" font-family="'JetBrains Mono',monospace" font-size="10">shape [32, 10, 512] — back to original shape, richer representation</text>
+          <!-- dim explanation row -->
+          <text x="40" y="314" fill="#555580" font-family="'Outfit',sans-serif" font-size="11">32 = batch  |  8 = attention heads  |  10 = sequence length  |  64 = dim per head  |  512 = 8 × 64</text>
+        </svg>
+      </div>
+      <div class="vis-explain" id="exp-attn">
+        <h4>Q, K, V — The Heart of Every Transformer</h4>
+        <p><strong>Q (Query)</strong> — what this word is looking for</p>
+        <p><strong>K (Key)</strong> — what each word has to offer</p>
+        <p><strong>V (Value)</strong> — what each word actually sends if attended to</p>
+        <p>The model has 8 attention heads running in parallel, each looking at the sentence from a different angle. That's why the shape is <code>[32, 8, 10, 64]</code> — batch × heads × seq × dim_per_head.</p>
+        <p>Key fact: <code>d_model = heads × dim_per_head → 512 = 8 × 64</code></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- VISUAL 7: CNN feature map shape flow -->
+  <div class="vis-section" id="vis-cnn">
+    <h3 class="vis-heading">CNN — Feature Map Shape Flow</h3>
+    <div class="vis-two-col">
+      <div class="vis-card clickable-vis" data-key="cnn">
+        <div class="vis-card-label">Click to toggle explanation</div>
+        <svg width="100%" viewBox="0 0 680 320" xmlns="http://www.w3.org/2000/svg">
+          <defs><marker id="a5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#7070a0" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+          <!-- boxes -->
+          <rect x="40" y="20" width="600" height="40" rx="7" fill="rgba(62,207,178,0.1)" stroke="rgba(62,207,178,0.3)" stroke-width="0.8"/>
+          <text x="200" y="38" text-anchor="middle" fill="#3ecfb2" font-family="'Outfit',sans-serif" font-weight="600" font-size="12">input image batch</text>
+          <text x="200" y="52" text-anchor="middle" fill="#7070a0" font-family="'JetBrains Mono',monospace" font-size="10">[32, 3, 224, 224]</text>
+          <text x="530" y="45" text-anchor="middle" fill="#555580" font-family="'Outfit',sans-serif" font-size="10">32 images, RGB, 224×224</text>
+          <line x1="340" y1="60" x2="340" y2="78" stroke="#7070a0" stroke-width="1.2" marker-end="url(#a5)"/>
+          <text x="490" y="73" fill="#555580" font-family="'Outfit',sans-serif" font-size="10">Conv2d(3→64, k=3, pad=1)</text>
+          <rect x="60" y="82" width="560" height="40" rx="7" fill="rgba(124,106,247,0.1)" stroke="rgba(124,106,247,0.3)" stroke-width="0.8"/>
+          <text x="220" y="100" text-anchor="middle" fill="#7c6af7" font-family="'Outfit',sans-serif" font-weight="600" font-size="12">after conv layer 1</text>
+          <text x="220" y="114" text-anchor="middle" fill="#7070a0" font-family="'JetBrains Mono',monospace" font-size="10">[32, 64, 224, 224]</text>
+          <text x="510" y="105" text-anchor="middle" fill="#555580" font-family="'Outfit',sans-serif" font-size="10">channels: 3→64, spatial: unchanged</text>
+          <line x1="340" y1="122" x2="340" y2="140" stroke="#7070a0" stroke-width="1.2" marker-end="url(#a5)"/>
+          <text x="490" y="135" fill="#555580" font-family="'Outfit',sans-serif" font-size="10">MaxPool2d(2)</text>
+          <rect x="80" y="144" width="520" height="40" rx="7" fill="rgba(124,106,247,0.07)" stroke="rgba(124,106,247,0.2)" stroke-width="0.8"/>
+          <text x="240" y="162" text-anchor="middle" fill="#9090d0" font-family="'Outfit',sans-serif" font-weight="600" font-size="12">after pooling</text>
+          <text x="240" y="176" text-anchor="middle" fill="#7070a0" font-family="'JetBrains Mono',monospace" font-size="10">[32, 64, 112, 112]</text>
+          <text x="510" y="168" text-anchor="middle" fill="#555580" font-family="'Outfit',sans-serif" font-size="10">H, W halved</text>
+          <line x1="340" y1="184" x2="340" y2="202" stroke="#7070a0" stroke-width="1.2" marker-end="url(#a5)"/>
+          <text x="490" y="197" fill="#555580" font-family="'Outfit',sans-serif" font-size="10">Conv2d(64→128), Pool, …</text>
+          <rect x="100" y="206" width="480" height="40" rx="7" fill="rgba(247,108,108,0.08)" stroke="rgba(247,108,108,0.25)" stroke-width="0.8"/>
+          <text x="260" y="224" text-anchor="middle" fill="#f76c6c" font-family="'Outfit',sans-serif" font-weight="600" font-size="12">bottleneck feature maps</text>
+          <text x="260" y="238" text-anchor="middle" fill="#7070a0" font-family="'JetBrains Mono',monospace" font-size="10">[32, 512, 7, 7]</text>
+          <text x="510" y="226" text-anchor="middle" fill="#555580" font-family="'Outfit',sans-serif" font-size="10">channels grow, spatial shrinks</text>
+          <line x1="340" y1="246" x2="340" y2="264" stroke="#7070a0" stroke-width="1.2" marker-end="url(#a5)"/>
+          <text x="490" y="259" fill="#555580" font-family="'Outfit',sans-serif" font-size="10">Flatten → Linear(25088→10)</text>
+          <rect x="140" y="268" width="400" height="36" rx="7" fill="rgba(62,207,178,0.08)" stroke="rgba(62,207,178,0.25)" stroke-width="0.8"/>
+          <text x="340" y="283" text-anchor="middle" fill="#3ecfb2" font-family="'Outfit',sans-serif" font-weight="600" font-size="12">output logits</text>
+          <text x="340" y="297" text-anchor="middle" fill="#7070a0" font-family="'JetBrains Mono',monospace" font-size="10">[32, 10] — 10 class scores per image</text>
+        </svg>
+      </div>
+      <div class="vis-explain" id="exp-cnn">
+        <h4>CNN Shape Flow — Channels Grow, Spatial Shrinks</h4>
+        <p>The CNN follows a consistent pattern: spatial dimensions (H, W) shrink at every pooling layer while channels grow, encoding higher-level features.</p>
+        <p>Formula for output size: <code>H_out = (H_in − k + 2p) / s + 1</code></p>
+        <ul style="margin:.5rem 0 .5rem 1.2rem;color:var(--muted);font-size:.88rem;line-height:1.8;">
+          <li>Conv1: detects edges, colours</li>
+          <li>Conv2: textures, simple shapes</li>
+          <li>Conv3+: object parts, whole objects</li>
+        </ul>
+        <p>Rule: <code>padding=1, k=3, s=1 → H unchanged</code>. <code>MaxPool(2) → H halved</code>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="div" />
+
+<!-- ══ SECTION 04 — ML USES ══ -->
+<section class="section fade-in" id="ml-uses">
+  <div class="sec-label">04 — Real ML Examples</div>
+  <h2 class="sec-title">Every Tensor in ML</h2>
+  <p class="sec-desc">Click any card to see full explanation + code.</p>
+  <div class="ml-grid" id="ml-cards"></div>
+</section>
+
+<hr class="div" />
+
+<!-- ══ SECTION 05 — OPERATIONS ══ -->
+<section class="section fade-in" id="operations">
+  <div class="sec-label">05 — Operations</div>
+  <h2 class="sec-title">Key Tensor Operations</h2>
+  <p class="sec-desc">The operations used in every ML project. The shape rule is the most important.</p>
+  <div id="ops-code"></div>
+  <div class="formula-box" id="cnn-calc-section">
+    <h3 style="font-size:1.1rem;font-weight:600;margin-bottom:1rem;">CNN Output Shape Calculator</h3>
+    <p style="color:var(--muted);font-size:.85rem;margin-bottom:1rem;">Formula: H_out = (H_in − kernel + 2×padding) / stride + 1</p>
+    <div class="calc-grid" id="cnnCalcGrid"></div>
+    <button class="calc-btn" onclick="calcCNN()">Calculate output shape</button>
+    <div class="calc-result" id="calcOut">→ Enter values and click calculate</div>
+  </div>
+</section>
+
+<hr class="div" />
+
+<!-- ══ SECTION 06 — ATTENTION INTERACTIVE ══ -->
+<section class="section fade-in" id="attention">
+  <div class="sec-label">06 — Transformer</div>
+  <h2 class="sec-title">Interactive Attention Explorer</h2>
+  <p class="sec-desc">Click any word to see how it attends to all others. This is exactly what happens inside GPT/BERT on every token.</p>
+  <div class="attn-vis" id="attnVis">
+    <p style="font-size:.85rem;color:var(--muted);margin-bottom:12px;">Select a word — watch its attention weights change:</p>
+    <div class="attn-tokens" id="attnTokens"></div>
+    <div class="attn-bars" id="attnBars"><span style="color:var(--muted);font-size:.85rem;">← Click a word above</span></div>
+    <div class="attn-info" id="attnInfo"></div>
+  </div>
+  <div id="attn-code"></div>
+</section>
+
+<hr class="div" />
+
+<!-- ══ SECTION 07 — ADVANCED ══ -->
+<section class="section fade-in" id="advanced">
+  <div class="sec-label">07 — Advanced</div>
+  <h2 class="sec-title">Shape Comparison: All Architectures</h2>
+  <p class="sec-desc">How tensor shapes flow through CNN, Transformer, Video, and Medical Imaging models.</p>
+  <div class="compare-wrap" id="compareTable"></div>
+  <div id="advanced-code"></div>
+</section>
+
+<hr class="div" />
+
+<!-- ══ SECTION 08 — FULL CODE ══ -->
+<section class="section fade-in" id="code">
+  <div class="sec-label">08 — Full Code</div>
+  <h2 class="sec-title">Complete Training Loop</h2>
+  <p class="sec-desc">Every tensor type — scalar, vector, matrix, 4D batch — working together in one full training step.</p>
+  <div id="training-code"></div>
+</section>
+
+<hr class="div" />
+
+<!-- ══ SECTION 09 — QUIZ ══ -->
+<section class="section fade-in" id="quiz">
+  <div class="sec-label">09 — Test Yourself</div>
+  <h2 class="sec-title">Quick Quiz</h2>
+  <p class="sec-desc">10 questions. Click an option to instantly check your answer.</p>
+  <div id="quiz-container"></div>
+  <div class="quiz-footer">
+    <button class="calc-btn" onclick="resetQuiz()">Reset quiz</button>
+    <div id="quiz-score" class="quiz-score-display"></div>
+  </div>
+</section>
+
+<hr class="div" />
+
+<!-- ══ GLOSSARY ══ -->
+<section class="section fade-in" id="glossary">
+  <div class="sec-label">10 — Quick Reference</div>
+  <h2 class="sec-title">Glossary</h2>
+  <div class="glossary-grid" id="glossaryGrid"></div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <p>Tensors in Machine Learning — Interactive Study Guide</p>
+    <p class="footer-sub">Built By <span>Vipul</span> 🚀 &nbsp;|&nbsp; Open on GitHub anytime to study</p>
+    <p class="footer-sub" style="margin-top:6px;font-size:.72rem;">Scalar → Vector → Matrix → 3D → 4D → 5D → QKV Attention → CNN → Video → MRI</p>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/components.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

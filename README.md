@@ -8,7 +8,7 @@ A fully interactive, self-contained study webpage covering everything about tens
 
 ```bash
 # Clone the repo
-git clone https://github.com/YOUR_USERNAME/tensors-ml-guide.git
+git clone https://github.com/VIPULKUMAR-01/tensors-ml-guide.git
 
 # Open in browser — that's it!
 open index.html
